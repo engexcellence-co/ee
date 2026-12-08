@@ -111,6 +111,10 @@ def main() -> int:
                     # CORS and log a console error, and CI visits must never land in the real numbers.
                     page.route(re.compile(r"https://(static\.)?cloudflareinsights\.com/.*"),
                                lambda r: r.fulfill(status=200, content_type="application/javascript", body=""))
+                    # Same for HubSpot tracking and its banner: CI visits stay out of HubSpot, and the
+                    # consent banner never covers the page under test. Form embeds (hsforms.net) still load.
+                    page.route(re.compile(r"https://js(-[a-z0-9]+)?\.(hs-scripts|hs-analytics|hs-banner|hscollectedforms|usemessages)\.(com|net)/.*"),
+                               lambda r: r.fulfill(status=200, content_type="application/javascript", body=""))
                     errors: list[str] = []
                     page.on("console", lambda m: errors.append(m.text)
                             if m.type == "error" and "Failed to load resource" not in m.text else None)
