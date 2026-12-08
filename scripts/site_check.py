@@ -15,6 +15,7 @@ Hard failures (exit 1):
     render an empty card under hs-form-frame)
   - a _redirects source that still exists as a file, or a target that resolves to nothing
   - a page without the Cloudflare Web Analytics beacon, or with a different token
+  - a page without the HubSpot tracking script for portal 247447050 (na2)
 Warnings (reported, exit 0):
   - footer year is not the current year
   - a page nothing else links to (orphan)
@@ -32,6 +33,8 @@ from html.parser import HTMLParser
 
 # Cloudflare Web Analytics (free JS beacon) for engexcellence.co. Not a secret: it ships in page source.
 CF_BEACON_TOKEN = "770096c197984202a6cb42e755f67fe0"
+# HubSpot tracking code (portal 247447050, region na2). Cookies only after consent via HubSpot's banner.
+HS_TRACKING_SRC = "https://js-na2.hs-scripts.com/247447050.js"
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -164,6 +167,9 @@ def main() -> int:
         tokens = set(re.findall(r'cloudflareinsights\.com/beacon\.min\.js[^>]*"token":\s*"([0-9a-f]{32})"', raw))
         if tokens != {CF_BEACON_TOKEN}:
             fail(f"{f}: Cloudflare Web Analytics beacon missing or wrong token (found {sorted(tokens) or 'none'})")
+        hs = re.findall(r'<script[^>]*id="hs-script-loader"[^>]*src="([^"]+)"', raw)
+        if hs != [HS_TRACKING_SRC]:
+            fail(f"{f}: HubSpot tracking script missing, duplicated or pointing elsewhere (found {hs or 'none'})")
         if not p.title.strip():
             fail(f"{f}: no <title>")
         elif not TITLE_OK.search(p.title.strip()):
