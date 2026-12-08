@@ -337,6 +337,50 @@
     @keyframes twpulse { 50% { opacity: 0.4; } }
   }
 
+  /* ---------- Post-quantum ---------- */
+  .pq-q { font-size: 15px; margin-bottom: 8px; }
+  .pq-q strong { color: var(--white); font-weight: 500; }
+  .pq-rels { list-style: none; margin-top: 14px; border-top: 1px solid var(--line); }
+  .pq-rels li {
+    display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .pq-rel { font-family: var(--mono); color: var(--white); }
+  .pq-state { display: inline-flex; align-items: center; gap: 10px; }
+  .pq-state svg { flex: none; }
+  .pq-on { color: #5EE0A6; }
+  .pq-optin { color: #8FB3FF; }
+  .pq-none { color: #F5BE5B; }
+  .pq-eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--violet); margin-bottom: 14px;
+  }
+  .pq-dates { display: grid; grid-template-columns: 104px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.45; }
+  .pq-dates dt { font-family: var(--mono); color: var(--white); }
+  .pq-notes { margin-top: 72px; display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
+  .pq-notes h3 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 17px; color: var(--white); margin-bottom: 8px; }
+  .pq-notes > div > p { font-size: 13px; }
+  .pq-note {
+    display: grid; grid-template-columns: 104px 1fr; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--lavender);
+  }
+  .pq-note:last-child { border-bottom: none; }
+  .pq-note time { font-family: var(--mono); font-size: 13px; color: var(--white); }
+  .pq-note span { font-size: 15px; }
+  .pq-note strong { color: var(--white); font-weight: 500; }
+  .pq-note em { font-style: normal; color: var(--violet); }
+  .pq-note:hover strong { text-decoration: underline; }
+  .pq-close { margin-top: 56px; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 17px; color: var(--white); }
+
+  @media (max-width: 820px) {
+    .pq-rels li { grid-template-columns: 1fr; gap: 4px; }
+    .pq-dates { grid-template-columns: 1fr; gap: 2px; }
+    .pq-dates dd { margin-bottom: 10px; }
+    .pq-notes { grid-template-columns: 1fr; gap: 8px; margin-top: 48px; }
+    .pq-note { grid-template-columns: 1fr; gap: 4px; }
+    .pq-close { margin-top: 40px; }
+  }
+
   @media (max-width: 820px) {
     .grid, .grid-4 { grid-template-columns: 1fr; }
     .book-split { grid-template-columns: 1fr; }
@@ -468,6 +512,65 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="post-quantum">
+  <div class="wrap">
+    <div class="sec-label">
+      <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><polygon points="0,0 12,0 6,10" fill="#7B42BC"/></svg>
+      Post-quantum
+    </div>
+    <h2>Post-quantum has a date now.</h2>
+    <p class="lede">NIST retires RSA and elliptic-curve keys on a schedule. Traffic recorded today can be read once those keys fall. We tell you which of your hosts already speak post-quantum, which need one policy change, and which need replacing.</p>
+
+    <div class="tw-card">
+      <div>
+        <h3 class="tw-title" style="margin-top: 0;">Two questions, for every host.</h3>
+        <p class="pq-q"><strong>How close are attackers?</strong> Already here. Harvest now, decrypt later means recorded traffic waits for the key to break.</p>
+        <p class="pq-q"><strong>How close is the fix?</strong> It depends on the release.</p>
+        <ul class="pq-rels">
+          <li><span class="pq-rel">RHEL 10.1+</span><span class="pq-state pq-on"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#2BA873"/></svg>on by default</span></li>
+          <li><span class="pq-rel">RHEL 9.7+</span><span class="pq-state pq-optin"><svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#5B8DEF"/></svg>one policy change away</span></li>
+          <li><span class="pq-rel">RHEL 8</span><span class="pq-state pq-none"><svg width="10" height="10" aria-hidden="true"><polygon points="5,0 10,10 0,10" fill="#C4861F"/></svg>not documented, plan the move</span></li>
+        </ul>
+        <div class="tw-cta">
+          <a class="hero-cta" style="animation: none;" href="/contact">check your hosts →</a>
+        </div>
+      </div>
+      <div>
+        <div class="pq-eyebrow">The dates</div>
+        <dl class="pq-dates">
+          <dt>2026-10-27</dt><dd>NIST IR 8547 goes final</dd>
+          <dt>2027-01-01</dt><dd>CNSA 2.0 required for new national security system buys</dd>
+          <dt>after 2030</dt><dd>RSA and ECC deprecated, P-256 and Ed25519 included</dd>
+          <dt>after 2035</dt><dd>disallowed under NIST standards</dd>
+        </dl>
+        <p style="margin-top: 24px;">Want it checked against your own hosts? A read-only Ansible play reads crypto policy, SSH and TLS key exchange, and certificate keys. You get one line back: how many hosts still talk classical-only.</p>
+        <div class="tw-cta">
+          <a class="hero-cta ghost" style="animation: none;" href="https://access.redhat.com/security/pqc/rhel">read Red Hat's status →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pq-notes">
+      <div>
+        <h3>Post-quantum notes</h3>
+        <p>Short, dated, one source each.</p>
+      </div>
+      <div>
+        <a class="pq-note" href="https://www.afcea.org/signal-media/emerging-edge/nsa-calls-immediate-push-toward-post-quantum-cryptography">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <span><strong>NSA tells national security system owners to accelerate.</strong> New buys must support CNSA 2.0 from January. If you sell into defense, that gate is yours too. <em>Source: AFCEA Signal</em></span>
+        </a>
+        <a class="pq-note" href="https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547">
+          <time datetime="2026-10-27">2026-10-27</time>
+          <span><strong>NIST IR 8547 goes final.</strong> P-256 and Ed25519 now deprecate after 2030 too, not 2035. <em>Source: NIST</em></span>
+        </a>
+      </div>
+    </div>
+
+    <p class="pq-close">No quantum hype. Dates, sources, your hosts.</p>
   </div>
 </section>
 
