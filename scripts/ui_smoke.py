@@ -20,6 +20,7 @@ Mirrors ee-secbrief/scripts/ui_smoke.py so the ui-qa agent reads both the same w
 from __future__ import annotations
 
 import argparse
+import re
 import functools
 import http.server
 import json
@@ -106,6 +107,10 @@ def main() -> int:
                 for name, (w, h) in VIEWPORTS.items():
                     page = browser.new_page(viewport={"width": w, "height": h},
                                             device_scale_factor=2 if name == "phone" else 1)
+                    # Stub Cloudflare Web Analytics: the beacon would report a 127.0.0.1 visit, fail
+                    # CORS and log a console error, and CI visits must never land in the real numbers.
+                    page.route(re.compile(r"https://(static\.)?cloudflareinsights\.com/.*"),
+                               lambda r: r.fulfill(status=200, content_type="application/javascript", body=""))
                     errors: list[str] = []
                     page.on("console", lambda m: errors.append(m.text)
                             if m.type == "error" and "Failed to load resource" not in m.text else None)
