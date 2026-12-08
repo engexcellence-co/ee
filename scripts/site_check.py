@@ -14,6 +14,7 @@ Hard failures (exit 1):
   - a HubSpot form embedded with the wrong embed type (legacy-editor forms need v2 and
     render an empty card under hs-form-frame)
   - a _redirects source that still exists as a file, or a target that resolves to nothing
+  - a page without the Cloudflare Web Analytics beacon, or with a different token
 Warnings (reported, exit 0):
   - footer year is not the current year
   - a page nothing else links to (orphan)
@@ -28,6 +29,9 @@ import json
 import re
 import sys
 from html.parser import HTMLParser
+
+# Cloudflare Web Analytics (free JS beacon) for engexcellence.co. Not a secret: it ships in page source.
+CF_BEACON_TOKEN = "770096c197984202a6cb42e755f67fe0"
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -156,6 +160,10 @@ def main() -> int:
 
     # head metadata and titles
     for f, p in pages.items():
+        raw = f.read_text(encoding="utf-8")
+        tokens = set(re.findall(r'cloudflareinsights\.com/beacon\.min\.js[^>]*"token":\s*"([0-9a-f]{32})"', raw))
+        if tokens != {CF_BEACON_TOKEN}:
+            fail(f"{f}: Cloudflare Web Analytics beacon missing or wrong token (found {sorted(tokens) or 'none'})")
         if not p.title.strip():
             fail(f"{f}: no <title>")
         elif not TITLE_OK.search(p.title.strip()):
