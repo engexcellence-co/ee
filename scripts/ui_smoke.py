@@ -34,6 +34,7 @@ ROUTES = {
     "/": (False, "Engineering Excellence"),
     "/contact": (True, "Project Inquiry"),
     "/credentials": (False, "Working With"),
+    "/privacy": (False, "Privacy"),
     "/threat-watch/interest": (True, "Threat Watch interest"),
     "/threat-watch/interest?interest=windows": (True, "Windows Server"),
     "/does-not-exist": (False, "404"),
